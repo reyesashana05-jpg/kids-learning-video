@@ -1,0 +1,38 @@
+
+name: Create Kids 30 Minute Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-video:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Pillow
+        run: |
+          pip install Pillow
+
+      - name: Generate Kids Video
+        run: |
+          python main.py
+
+      - name: Save Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kids-30-Minute-Video
+          path: output/kids_video.mp4
+          retention-days: 7
